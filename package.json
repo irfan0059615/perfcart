@@ -1,0 +1,50 @@
+{
+  "name": "perfcart-prototype",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"node server/server.js\" \"vite\" --names \"SERVER,CLIENT\" --prefix-colors \"cyan,green\"",
+    "server": "node server/server.js",
+    "client": "vite",
+    "build": "vite build --mode optimised",
+    "build:baseline": "vite build --mode baseline",
+    "build:optimised": "vite build --mode optimised",
+    "preview": "vite preview --mode optimised --port 4174 --strictPort",
+    "preview:baseline": "vite preview --mode baseline --port 4173 --strictPort",
+    "preview:optimised": "vite preview --mode optimised --port 4174 --strictPort",
+    "serve:baseline": "concurrently \"node server/server.js\" \"vite preview --mode baseline --port 4173 --strictPort\" --names \"SERVER,BASELINE\" --prefix-colors \"cyan,yellow\"",
+    "serve:optimised": "concurrently \"node server/server.js\" \"vite preview --mode optimised --port 4174 --strictPort\" --names \"SERVER,OPTIMISED\" --prefix-colors \"cyan,green\"",
+    "seed": "node server/seed.js",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "test:e2e:baseline": "playwright test --project=baseline",
+    "test:e2e:optimised": "playwright test --project=optimised",
+    "test:e2e:report": "playwright show-report",
+    "benchmark": "node benchmark/run-lighthouse.mjs",
+    "benchmark:load": "node benchmark/run-concurrent-load.mjs",
+    "benchmark:dataset": "node benchmark/run-dataset-api.mjs",
+    "benchmark:compute": "node benchmark/run-catalogue-compute.mjs",
+    "benchmark:scalability:browser": "node benchmark/run-scalability.mjs --browser-only",
+    "benchmark:memo:browser": "node benchmark/run-scalability.mjs --memo-only"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.5.0",
+    "bcryptjs": "^3.0.3",
+    "concurrently": "^10.0.6",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2",
+    "vite": "^5.4.11"
+  }
+}
